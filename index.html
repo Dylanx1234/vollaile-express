@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Volaille Express — Accueil Luxe Doré</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<header class="header">
+  <div class="header-inner container">
+    <div class="logo"><div class="mark">VE</div><div>Volaille Express</div></div>
+    <nav class="navlinks">
+      <a href="index.html">Accueil</a>
+      <a href="shop.html">Boutique</a>
+      <a href="about.html">À propos</a>
+      <a href="contact.html">Contact</a>
+      <a href="checkout.html">passer au paiement</a>
+      <a href="register.html">Mon Compte</a>
+      <span class="cart-pill">Panier <span class="cart-count">0</span></span>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<main class="hero">
+  <div class="hero-inner container">
+    <div>
+      <h1>Le Luxe de la Volaille Fraîche</h1>
+      <p>Découvrez la quintessence du goût et de l’élégance — des volailles et œufs premium livrés avec distinction.</p>
+      <div class="hero-cta">
+        <a class="btn btn-big" href="#carousel">🛍 Découvrir nos vedettes</a>
+      </div>
+    </div>
+    <section class="Accueil-image-top"><img src="images/poulet1.jpg" alt="TOUT SE PASSE ICI"></section>
+  </main>
+
+<!-- CARROUSEL PRODUITS VEDETTES -->
+<section id="carousel" class="carousel-section container">
+  <h3 class="section-title">Produits vedettes</h3>
+  <div class="carousel">
+    <button class="carousel-btn prev">◀</button>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img  src="images/poulet1.jpg" alt="Poulet Fermier Doré">
+        <h3>Poulet Fermier Doré</h3>
+        <p>7 500 FCFA</p>
+        <button class="btn" onclick="addToCart('p1', this, '🐔')">Ajouter au panier</button>
+      </div>
+      <div class="carousel-item active">
+        <img src="images/oeuf1.jpg" alt="Œufs Bio Prestige">
+        <h3>Œufs Bio Prestige</h3>
+        <p>2 000 FCFA</p>
+        <button class="btn" onclick="addToCart('p2', this, '🥚')">Ajouter au panier</button>
+      </div>
+      <div class="carousel-item active">
+        <img src="images/dinde1.jpg" alt="Dinde Royale">
+        <h3>Dinde Royale</h3>
+        <p>10 000 FCFA</p>
+        <button class="btn" onclick="addToCart('p3', this, '🦃')">Ajouter au panier</button>
+      </div>
+    </div>
+    <button class="carousel-btn next">▶</button>
+  </div>
+</section>
+
+<a class="whatsapp-btn" href="https://wa.me/237696877005?text=Bonjour%20Volaille%20Express" target="_blank">💬 WhatsApp</a>
+<footer class="footer">© 2025 Volaille Express — Luxe Doré</footer>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Connexion - Volaille Express</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<main class="container" style="max-width:600px;padding:40px 20px;">
+  <h1 class="title">Connexion à Volaille Express</h1>
+
+  <form id="loginForm" class="auth-form">
+    <label>Email</label>
+    <input type="email" id="logEmail" placeholder="exemple@mail.com" required>
+
+    <label>Mot de passe</label>
+    <input type="password" id="logPass" placeholder="••••••••" required>
+
+    <button class="btn" type="submit">Se connecter</button>
+    <p>Nouveau ? <a href="register.html" class="link">Créer un compte</a></p>
+  </form>
+</main>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const email = document.getElementById("logEmail").value.trim();
+  const pass = document.getElementById("logPass").value.trim();
+  const user = JSON.parse(localStorage.getItem("ve_user") || "{}");
+
+  if(!user.email){ alert("Aucun compte trouvé. Créez-en un d'abord."); return; }
+
+  if(email === user.email && pass === user.pass){
+    localStorage.setItem("ve_logged", "true");
+    alert("Connexion réussie ✅");
+    window.location.href = "account.html";
+  } else {
+    alert("❌ Email ou mot de passe incorrect.");
+  }
+});
+</script>
+</body>
+</html>

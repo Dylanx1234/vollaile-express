@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Volaille Express — Contact</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<header class="header">
+  <div class="header-inner container">
+    <div class="logo"><div class="mark">VE</div><div>Volaille Express</div></div>
+    <nav class="navlinks">
+      <a href="index.html">Accueil</a>
+      <a href="shop.html">Boutique</a>
+      <a href="about.html">À propos</a>
+      <a href="contact.html">Contact</a>
+      <a href="checkout.html">passer au paiement</a>
+      <a href="register.html">Mon Compte</a>
+      <span class="cart-pill">Panier <span class="cart-count">0</span></span>
+    </nav>
+  </div>
+</header>
+
+<main class="container page">
+  <h3 class="section-title">Nous contacter</h3>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <form class="frame" id="contact-form">
+      <h4>LAISSEZ NOUS UN E-MAIL</h4>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:8px">
+        <input class="frame" placeholder="Ton nom" required>
+        <input class="frame" placeholder="E-mail ou téléphone" required>
+        <textarea class="frame" rows="5" placeholder="Message..."></textarea>
+      </div>
+      <button class="btn" style="margin-top:12px" type="submit">Envoyer</button>
+    </form>
+
+    <div class="frame">
+      <h4>VENEZ ON DISCUTE SUR <strong>WHATSAPP</strong></h4>
+      <p style="color:var(--muted)">Volaille Express </p>
+      <p>Tél : 696877005</p>
+      <p>Email : contact@volaille-express</p>
+      <p>Adresse : Douala , Yaounde,...</p>
+      <a class="btn" href="https://wa.me/237696877005?text=Bonjour%20Volaille%20Express" target="_blank">WhatsApp direct</a>
+    </div>
+  </div>
+</main>
+
+<a class="whatsapp-btn" href="https://wa.me/237696877005?text=Bonjour%20Volaille%20Volaille%20Express%2C%20je%20souhaite%20des%20informations" target="_blank">💬 WhatsApp</a>
+<footer class="footer">© 2025 Volaille Express — Démo Luxe Doré</footer>
+
+<script>
+  // mini simulation d'envoi
+  document.getElementById('contact-form')?.addEventListener('submit', (e)=>{
+    e.preventDefault(); alert('Message envoyé ✅'); e.target.reset();
+  });
+</script>
+</body>
+</html>

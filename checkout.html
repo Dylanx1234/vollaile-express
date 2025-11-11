@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Volaille Express — Paiement</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<header class="header">
+  <div class="header-inner container">
+    <div class="logo"><div class="mark">VE</div><div>Volaille Express</div></div>
+    <nav class="navlinks">
+      <a href="index.html">Accueil</a>
+      <a href="shop.html">Boutique</a>
+      <a href="about.html">À propos</a>
+      <a href="contact.html">Contact</a>
+      <a href="checkout.html">passer au paiement</a>
+      <a href="register.html">Mon Compte</a>
+      <span class="cart-pill">Panier <span class="cart-count">0</span></span>
+    </nav>
+  </div>
+</header>
+
+<main class="container page">
+  <h3 class="section-title">Paiement</h3>
+
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="frame">
+      <h4>Informations de livraison</h4>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:8px">
+        <input id="c_name" class="frame" placeholder="Nom complet" />
+        <input id="c_phone" class="frame" placeholder="Téléphone" />
+        <input id="c_addr" class="frame" placeholder="Adresse complète" />
+      </div>
+      <p style="color:var(--muted); margin-top:10px">Ces informations sont cruciales pour le 
+        bon deroulement et reste surtout confidentielles</p>
+    </div>
+
+    <div class="frame">
+      <h4>Résumé</h4>
+      <div id="checkout-summary" class="list" style="margin-top:8px"></div>
+      <div class="totals"><span>Total :</span> <span id="checkout-total" class="total-num">0 XAF</span></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px">
+        <button class="btn" onclick="simulatePay('orange')">Orange Money</button>
+        <button class="btn" onclick="simulatePay('momo')">MTN MoMo </button>
+        <button class="btn ghost" onclick="simulatePay('paypal')">PayPal </button>
+        <button class="btn ghost" onclick="simulatePay('card')">Carte / Stripe </button>
+      </div>
+      <p style="color:var(--muted); margin-top:10px">Ce parcours reste entierement securisé</p>
+    </div>
+  </div>
+</main>
+
+<a class="whatsapp-btn" href="https://wa.me/237696877005?text=Bonjour%20Volaille%20Express%2C%20je%20souhaite%20des%20informations" target="_blank">💬 WhatsApp</a>
+<footer class="footer">© 2025 Volaille Express — Démo Luxe Doré</footer>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mon profil - Volaille Express</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <header class="header">
+    <div class="header-inner container">
+      <div class="logo"><div class="mark">VE</div><div>Volaille Express</div></div>
+      <nav class="navlinks">
+        <a href="index.html">Accueil</a>
+        <a href="shop.html">Boutique</a>
+        <a href="about.html">À propos</a>
+        <a href="contact.html">Contact</a>
+        <a href="checkout.html">passer au paiement</a>
+        <a href="register.html">Mon Compte</a>
+        <span class="cart-pill">Panier <span class="cart-count">0</span></span>
+      </nav>
+    </div>
+  </header>
+<main class="container" style="max-width:900px;padding:60px 20px;">
+  <div class="profile-card">
+    <div class="profile-header">
+      <div class="profile-pic-container">
+        <img id="profilePic" src="images/default-avatar.png" alt="Profil" class="profile-pic">
+        <label for="fileInput" class="pic-edit">📸</label>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+      </div>
+      <div class="profile-info">
+        <h1 id="welcomeTitle">👋 Bienvenue, cher client !</h1>
+        <p id="welcomeSub">Heureux de vous revoir sur Volaille Express 💎</p>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <section class="account-section">
+      <h2>📋 Mes informations</h2>
+      <div class="account-details">
+        <p><strong>Nom :</strong> <span id="infoName"></span></p>
+        <p><strong>Email :</strong> <span id="infoEmail"></span></p>
+        <p><strong>Statut :</strong> <span class="status">Client Premium 🥇</span></p>
+      </div>
+      <button class="btn ghost" onclick="editProfile()">✏ Modifier mes infos</button>
+    </section>
+
+    <hr class="divider">
+
+    <section class="account-section">
+      <h2>🛍 Mes dernières commandes</h2>
+      <div id="ordersList" class="orders-grid"></div>
+    </section>
+
+    <button class="btn" style="margin-top:30px" onclick="logout()">🚪 Déconnexion</button>
+  </div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", ()=>{
+  const user = JSON.parse(localStorage.getItem("ve_user") || "{}");
+  const logged = localStorage.getItem("ve_logged") === "true";
+  if(!logged){ window.location.href = "login.html"; return; }
+
+  // Affichage personnalisé
+  document.getElementById("welcomeTitle").innerHTML =
+   ` 👋 Bienvenue, <span style="color:#d4af37;font-weight:900">${user.name || "cher client"}</span> !`;
+  document.getElementById("infoName").textContent = user.name || "—";
+  document.getElementById("infoEmail").textContent = user.email || "—";
+
+  // Simule des commandes récentes
+  const orders = [
+    { id:"CMD-2025-001", produit:"Poulet Fermier Doré", date:"21 Octobre 2025", montant:"7 500 FCFA" },
+    { id:"CMD-2025-002", produit:"Œufs Bio Prestige", date:"19 Octobre 2025", montant:"2 000 FCFA" },
+  ];
+  document.getElementById("ordersList").innerHTML = orders.map(o=>`
+    <div class="order-card">
+      <h4>${o.produit}</h4>
+      <p>Ref : ${o.id}</p>
+      <p>Date : ${o.date}</p>
+      <p><strong>${o.montant}</strong></p>
+    </div>
+  `).join("");
+});
+
+// Changement photo de profil
+document.getElementById("fileInput").addEventListener("change", e=>{
+  const file = e.target.files[0];
+  if(file){
+    const url = URL.createObjectURL(file);
+    document.getElementById("profilePic").src = url;
+    localStorage.setItem("ve_profile_pic", url);
+  }
+});
+
+// Charger image stockée
+const savedPic = localStorage.getItem("ve_profile_pic");
+if(savedPic) document.getElementById("profilePic").src = savedPic;
+
+function editProfile(){
+  alert("⚙ Fonction de modification à venir !");
+}
+function logout(){
+  localStorage.removeItem("ve_logged");
+  alert("Déconnexion réussie !");
+  window.location.href = "login.html";
+}
+</script>
+
+<style>
+.profile-card {
+  background: linear-gradient(180deg,#fffef9,#fff4d7);
+  border: 2px solid rgba(212,175,55,0.4);
+  border-radius: 25px;
+  box-shadow: 0 8px 25px rgba(212,175,55,.25);
+  padding: 40px;
+  animation: fadeIn .7s ease-in-out;
+}
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.profile-pic-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+.profile-pic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #d4af37;
+  box-shadow: 0 0 15px rgba(212,175,55,0.4);
+}
+.pic-edit {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #d4af37;
+  color: #111;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2);
+}
+.profile-info h1 { margin: 0; font-size: 28px; }
+.profile-info p { color: #555; margin-top: 5px; }
+
+.account-section { margin-top: 25px; }
+.account-section h2 { color:#d4af37; font-weight:900; }
+.account-details p { margin:6px 0; }
+.status { color:#27ae60; font-weight:700; }
+
+.orders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+.order-card {
+  background: #fff;
+  border: 1.5px solid rgba(212,175,55,.4);
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow: 0 4px 15px rgba(212,175,55,.2);
+  transition: transform .3s;
+}
+.order-card:hover { transform: scale(1.04); }
+
+.divider {
+  border: none;
+  border-top: 1px solid rgba(212,175,55,.3);
+  margin: 25px 0;
+}
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+</style>
+
+</body>
+</html>
